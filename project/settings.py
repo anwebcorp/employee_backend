@@ -52,7 +52,7 @@ REST_FRAMEWORK = {
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",  # Your React frontend
-    "https://employee-three-delta.vercel.app",  # Pythonanywhere
+    "https://employee-frontend-two.vercel.app",  # Pythonanywhere
     
 ]
 
