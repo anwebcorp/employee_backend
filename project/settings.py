@@ -50,10 +50,16 @@ REST_FRAMEWORK = {
     )
 }
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",  # Your React frontend
-    "https://employee-frontend-two.vercel.app",  # Pythonanywhere
-    
+
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
+
+if DEBUG:
+    CORS_ALLOWED_ORIGINS = [
+        "http://localhost:5173",
+]
+else:
+    CORS_ALLOWED_ORIGINS = [
+        "https://employee-frontend-two.vercel.app",
 ]
 
 CORS_ALLOW_CREDENTIALS = True
