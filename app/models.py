@@ -37,25 +37,3 @@ class EmployeeDocument(models.Model):
     
 
 
-#payment
-
-# models.py (continue from your existing Profile model)
-
-class Payment(models.Model):
-    profile = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name='payments')
-    month = models.CharField(max_length=20)  # e.g., "July 2025"
-    base_salary = models.DecimalField(max_digits=10, decimal_places=2)
-    advance_payment = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    total_amount = models.DecimalField(max_digits=10, decimal_places=2, blank=True)
-    is_paid = models.BooleanField(default=False)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def calculate_total(self):
-        return self.base_salary - self.advance_payment
-
-    def save(self, *args, **kwargs):
-        self.total_amount = self.calculate_total()
-        super().save(*args, **kwargs)
-
-    def __str__(self):
-        return f"{self.profile.name} - {self.month}"

@@ -102,15 +102,3 @@ class LoginSerializers(serializers.Serializer):
     username = serializers.CharField(required=True)
     password = serializers.CharField(required=True, write_only=True)
 
-
-# serializers.py
-
-from rest_framework import serializers
-from .models import Payment
-
-class PaymentSerializer(serializers.ModelSerializer):
-    profile_name = serializers.CharField(source='profile.name', read_only=True)
-
-    class Meta:
-        model = Payment
-        fields = '__all__'
