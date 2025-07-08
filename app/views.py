@@ -11,7 +11,11 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from .models import Profile , EmployeeDocument
 from .serializers import ProfileSerializers, LoginSerializers , EmployeeDocumentSerializer
-
+# views.py (continue your file)
+from rest_framework.decorators import authentication_classes, permission_classes
+from .models import Payment
+from .serializers import PaymentSerializer
+from django.db.models import Sum
 
 class CustomJWTLoginView(APIView):
     """
