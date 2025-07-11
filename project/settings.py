@@ -11,7 +11,7 @@ DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
 
 # Allowed hosts (Render domain or localhost for dev)
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+ALLOWED_HOSTS = ['naveedemp.pythonanywhere.com', 'localhost', '127.0.0.1']
 
 # Application definition
 INSTALLED_APPS = [
