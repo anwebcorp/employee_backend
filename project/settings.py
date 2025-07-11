@@ -9,8 +9,9 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-default")
 # DEBUG from env
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
+
 # Allowed hosts (Render domain or localhost for dev)
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '').split(',') or ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 # Application definition
 INSTALLED_APPS = [
@@ -21,9 +22,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'app',  # ✅ Your app
     'rest_framework',
     'rest_framework_simplejwt',
+    'login',
+    'profilepage',
+    'payment',
+    'attendance',
 ]
 
 MIDDLEWARE = [
